@@ -16,7 +16,7 @@
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/zubir2k/homeassistant-dailyhadith/issues",
-  "quality_scale": "bronze",
+  "quality_scale": "silver",
   "requirements": [
     "python-dailyhadith>=0.1.0"
   ],

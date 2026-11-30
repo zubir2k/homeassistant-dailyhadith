@@ -110,6 +110,16 @@ const svg = (path, cls = "") =>
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+const safeUrl = (u) => {
+  if (!u) return null;
+  try {
+    const p = new URL(u, window.location.href);
+    return p.protocol === "http:" || p.protocol === "https:" ? p.href : null;
+  } catch {
+    return null;
+  }
+};
+
 const uiLang = (hass) => (String(hass?.locale?.language || hass?.language || "en").startsWith("ms") ? "ms" : "en");
 
 const baseLang = (code) => String(code || "").split(/[-_]/)[0].toLowerCase();
@@ -358,10 +368,11 @@ class DailyHadithCard extends HTMLElement {
         : "";
     const divider = arabic && trans ? `<div class="div"></div>` : "";
 
+    const chipUrl = safeUrl(a.url);
     const chip =
       c.show_reference && ref
-        ? a.url
-          ? `<a class="chip" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" title="${esc(t.open)}">${svg(ICONS.book, "s")}<span>${esc(ref)}</span>${svg(ICONS.open, "s")}</a>`
+        ? chipUrl
+          ? `<a class="chip" href="${esc(chipUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(t.open)}">${svg(ICONS.book, "s")}<span>${esc(ref)}</span>${svg(ICONS.open, "s")}</a>`
           : `<span class="chip">${svg(ICONS.book, "s")}<span>${esc(ref)}</span></span>`
         : "";
     const refresh = c.show_refresh
