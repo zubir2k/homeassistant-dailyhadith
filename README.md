@@ -117,6 +117,14 @@ collapse: true
 ## 🎖️ Credits
 Data provided by Sunnah.com. Learn [more](https://sunnah.com/about) about Sunnah.com
 
-## 📢 Join the Community
-[Home Assistant Official Community](https://community.home-assistant.io/t/custom-integrations-daily-hadith/) \
-[Home Assistant Malaysia](https://www.facebook.com/groups/homeassistantmalaysia)
+## 📢 Join us
+
+<a href="https://home-assistant.my">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://home-assistant.my/badge/ha-malaysia-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://home-assistant.my/badge/ha-malaysia.png">
+    <img alt="Home Assistant Malaysia" src="https://home-assistant.my/badge/ha-malaysia.png" width="240">
+  </picture>
+</a>
+
+[Home Assistant Official Community](https://community.home-assistant.io/t/custom-integrations-daily-hadith/)
